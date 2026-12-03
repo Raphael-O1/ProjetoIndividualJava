@@ -11,7 +11,7 @@ public class Conexao {
         dataSource.setDriverClassName("com.mysql.cj.jdbc.Driver");
         dataSource.setUrl("jdbc:mysql://localhost:3306/streaming_audio");
         dataSource.setUsername("root");
-        dataSource.setPassword("77Raphael77@");
+        dataSource.setPassword("sua_senha_aqui");
 
         this.conexaoDoBanco = new JdbcTemplate(dataSource);
     }
