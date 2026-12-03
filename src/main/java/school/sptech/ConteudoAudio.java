@@ -12,6 +12,8 @@ public abstract class ConteudoAudio {
         this.artista = artista;
         this.tempo = tempo;
     }
+    public ConteudoAudio() {}
+
 
     public void reproduzir() {
         System.out.println("Reproduzindo: " + nome + " - " + artista);

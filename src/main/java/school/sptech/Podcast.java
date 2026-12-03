@@ -9,6 +9,8 @@ public class Podcast extends ConteudoAudio {
         this.numeroEpisodio = numeroEpisodio;
         this.temporada = temporada;
     }
+    public Podcast() {}
+
 
     public void baixarEpisodio() {
         System.out.println("Baixando episódio " + numeroEpisodio + " (" + nome + ")...");

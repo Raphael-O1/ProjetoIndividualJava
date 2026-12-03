@@ -9,6 +9,8 @@ public class Musica extends ConteudoAudio {
         this.generoMusical = generoMusical;
         this.album = album;
     }
+    public Musica() {}
+
 
     public void favoritar() {
         System.out.println("Música '" + nome + "' adicionada aos favoritos!");
