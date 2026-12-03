@@ -65,5 +65,29 @@ public class ConteudoAudioDAO {
 
         return con.query(sql, new BeanPropertyRowMapper<>(Podcast.class), "%" + nome + "%");
     }
+    public void cadastrarUsuario(Usuario usuario) {
+        con.update("INSERT INTO usuario (nome, data_login, genero_musical, biografia) VALUES (?, ?, ?, ?)",
+                usuario.getNome(), usuario.getDataLogin(), usuario.getGeneroMusical(), usuario.getBiografia());
+    }
+
+    public void cadastrarPlaylist(int usuarioId, String nomePlaylist) {
+        con.update("INSERT INTO playlist (usuario_id, nome) VALUES (?, ?)",
+                usuarioId, nomePlaylist);
+    }
+
+    public void adicionarConteudoNaPlaylist(int playlistId, int conteudoId) {
+        con.update("INSERT INTO playlist_conteudo (playlist_id, conteudo_id) VALUES (?, ?)",
+                playlistId, conteudoId);
+    }
+    public List<String> listarUsuarios() {
+        return con.query("SELECT id, nome FROM usuario",
+                (rs, rowNum) -> rs.getInt("id") + " - " + rs.getString("nome"));
+    }
+
+    public List<String> listarPlaylists() {
+        return con.query("SELECT id, nome FROM playlist",
+                (rs, rowNum) -> rs.getInt("id") + " - " + rs.getString("nome"));
+    }
+
 }
 
